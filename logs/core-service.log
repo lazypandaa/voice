@@ -1,0 +1,54 @@
+/Users/eshwarkrishna/open projectttt/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/eshwarkrishna/open projectttt/backend/core-service/main.py:76: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+/Users/eshwarkrishna/open projectttt/backend/core-service/main.py:118: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Will watch for changes in these directories: ['/Users/eshwarkrishna/open projectttt/backend/core-service']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [37220] using WatchFiles
+/Users/eshwarkrishna/open projectttt/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+INFO:     Started server process [37252]
+INFO:     Waiting for application startup.
+2025-10-19 17:17:27,745 - main - INFO - Initializing core service...
+Redis URL not provided, running without cache
+2025-10-19 17:17:27,767 - main - INFO - Core service initialized successfully
+INFO:     Application startup complete.
+INFO:     127.0.0.1:61085 - "OPTIONS /process-query HTTP/1.1" 200 OK
+2025-10-19 17:18:10,815 - main - INFO - Processing query from user user_1760874490769: hello...
+Intent classification failed: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+Document retrieval failed: All connection attempts failed
+Response generation failed: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+INFO:     127.0.0.1:61085 - "POST /process-query HTTP/1.1" 200 OK
+2025-10-19 17:18:32,685 - main - INFO - Processing query from user user_1760874512615: Hello hello hello Kaal Kaka...
+Intent classification failed: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+Document retrieval failed: All connection attempts failed
+Response generation failed: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+INFO:     127.0.0.1:61093 - "POST /process-query HTTP/1.1" 200 OK
+2025-10-19 17:19:18,993 - main - INFO - Processing query from user user_1760874558944: What government schemes are available?...
+Intent classification failed: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+Document retrieval failed: All connection attempts failed
+Response generation failed: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+INFO:     127.0.0.1:61132 - "POST /process-query HTTP/1.1" 200 OK
+2025-10-19 17:19:34,358 - main - INFO - Processing query from user user_1760874574346: What is the weather today?...
+Intent classification failed: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+Document retrieval failed: All connection attempts failed
+Response generation failed: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+INFO:     127.0.0.1:61138 - "POST /process-query HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61382 - "OPTIONS /process-query HTTP/1.1" 200 OK
+2025-10-19 17:29:13,260 - main - INFO - Processing query from user user_1760875153199: Hello hello hello how are you...
+Intent classification failed: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+Document retrieval failed: All connection attempts failed
+Response generation failed: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+INFO:     127.0.0.1:61382 - "POST /process-query HTTP/1.1" 200 OK

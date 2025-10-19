@@ -1,0 +1,23 @@
+/Users/eshwarkrishna/open projectttt/venv/lib/python3.9/site-packages/pydantic/_internal/_fields.py:149: UserWarning: Field "model_used" has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+/Users/eshwarkrishna/open projectttt/backend/tts-service/main.py:86: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+INFO:     Will watch for changes in these directories: ['/Users/eshwarkrishna/open projectttt/backend/tts-service']
+INFO:     Uvicorn running on http://0.0.0.0:8002 (Press CTRL+C to quit)
+INFO:     Started reloader process [37297] using WatchFiles
+/Users/eshwarkrishna/open projectttt/venv/lib/python3.9/site-packages/pydantic/_internal/_fields.py:149: UserWarning: Field "model_used" has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+INFO:     Started server process [37320]
+INFO:     Waiting for application startup.
+2025-10-19 17:17:31,111 - main - INFO - Initializing TTS service...
+2025-10-19 17:17:31,122 - main - INFO - TTS service initialized successfully
+INFO:     Application startup complete.

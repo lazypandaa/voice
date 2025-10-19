@@ -1,0 +1,193 @@
+version: '3.8'
+
+services:
+  # Frontend - React PWA
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000
+    depends_on:
+      - core-service
+    networks:
+      - voice-assistant-network
+
+  # Core Service - Main logic and orchestration
+  core-service:
+    build:
+      context: ./backend/core-service
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=development
+      - DATABASE_URL=postgresql://voice_user:voice_password@postgres:5432/voice_assistant
+      - REDIS_URL=redis://redis:6379
+      - VECTOR_DB_URL=http://vector-db:8001
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - WEATHER_API_KEY=${WEATHER_API_KEY}
+    depends_on:
+      - postgres
+      - redis
+      - vector-db
+    networks:
+      - voice-assistant-network
+    volumes:
+      - ./backend/core-service:/app
+    restart: unless-stopped
+
+  # Audio Processing Service
+  audio-service:
+    build:
+      context: ./backend/audio-service
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8001"
+    environment:
+      - ENVIRONMENT=development
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    networks:
+      - voice-assistant-network
+    volumes:
+      - ./backend/audio-service:/app
+    restart: unless-stopped
+
+  # Text-to-Speech Service
+  tts-service:
+    build:
+      context: ./backend/tts-service
+      dockerfile: Dockerfile
+    ports:
+      - "8002:8002"
+    environment:
+      - ENVIRONMENT=development
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    networks:
+      - voice-assistant-network
+    volumes:
+      - ./backend/tts-service:/app
+      - tts-audio:/tmp/tts_audio
+    restart: unless-stopped
+
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=voice_assistant
+      - POSTGRES_USER=voice_user
+      - POSTGRES_PASSWORD=voice_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./databases/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - voice-assistant-network
+    restart: unless-stopped
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - voice-assistant-network
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+
+  # Vector Database (ChromaDB)
+  vector-db:
+    build:
+      context: ./backend/vector-db
+      dockerfile: Dockerfile
+    ports:
+      - "8003:8000"
+    environment:
+      - CHROMA_SERVER_HOST=0.0.0.0
+      - CHROMA_SERVER_HTTP_PORT=8000
+    volumes:
+      - vector_data:/chroma/chroma
+    networks:
+      - voice-assistant-network
+    restart: unless-stopped
+
+  # Government Data Scraper Service
+  scraper-service:
+    build:
+      context: ./backend/scraper-service
+      dockerfile: Dockerfile
+    environment:
+      - ENVIRONMENT=development
+      - DATABASE_URL=postgresql://voice_user:voice_password@postgres:5432/voice_assistant
+      - VECTOR_DB_URL=http://vector-db:8000
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    depends_on:
+      - postgres
+      - vector-db
+    networks:
+      - voice-assistant-network
+    volumes:
+      - ./backend/scraper-service:/app
+    restart: "no"  # Run manually or via cron
+
+  # Nginx Reverse Proxy
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./infrastructure/nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./infrastructure/nginx/ssl:/etc/nginx/ssl
+    depends_on:
+      - frontend
+      - core-service
+      - audio-service
+      - tts-service
+    networks:
+      - voice-assistant-network
+    restart: unless-stopped
+
+  # Monitoring - Prometheus
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./infrastructure/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    networks:
+      - voice-assistant-network
+    restart: unless-stopped
+
+  # Monitoring - Grafana
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./infrastructure/monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards
+      - ./infrastructure/monitoring/grafana/datasources:/etc/grafana/provisioning/datasources
+    networks:
+      - voice-assistant-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+  vector_data:
+  tts-audio:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  voice-assistant-network:
+    driver: bridge

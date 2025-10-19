@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/Users/eshwarkrishna/open projectttt/backend/scraper-service/main.py", line 18, in <module>
+    import chromadb
+  File "/Users/eshwarkrishna/open projectttt/venv/lib/python3.9/site-packages/chromadb/__init__.py", line 3, in <module>
+    from chromadb.api.client import Client as ClientCreator
+  File "/Users/eshwarkrishna/open projectttt/venv/lib/python3.9/site-packages/chromadb/api/__init__.py", line 7, in <module>
+    from chromadb.api.models.Collection import Collection
+  File "/Users/eshwarkrishna/open projectttt/venv/lib/python3.9/site-packages/chromadb/api/models/Collection.py", line 5, in <module>
+    import chromadb.utils.embedding_functions as ef
+  File "/Users/eshwarkrishna/open projectttt/venv/lib/python3.9/site-packages/chromadb/utils/embedding_functions.py", line 3, in <module>
+    from chromadb.api.types import (
+  File "/Users/eshwarkrishna/open projectttt/venv/lib/python3.9/site-packages/chromadb/api/types.py", line 101, in <module>
+    ImageDType = Union[np.uint, np.int_, np.float_]
+  File "/Users/eshwarkrishna/open projectttt/venv/lib/python3.9/site-packages/numpy/__init__.py", line 397, in __getattr__
+    raise AttributeError(
+AttributeError: `np.float_` was removed in the NumPy 2.0 release. Use `np.float64` instead.
